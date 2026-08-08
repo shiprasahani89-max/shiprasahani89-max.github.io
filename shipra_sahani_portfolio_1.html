@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shipra Sahani – Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink: #f472b6; --yellow: #facc15; --cyan: #22d3ee; --purple: #a78bfa;
+    --orange: #fb923c; --green: #4ade80; --bg: #0f0f13; --surface: #18181f;
+    --card: #1e1e28; --text: #f1f0ff; --muted: #8b8aa8; --border: #2e2d3d;
+    --font-head: 'Syne', sans-serif; --font-mono: 'Fira Code', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-mono); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0.9rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(15,15,19,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.73rem; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--pink); }
+
+  /* ── Layout ── */
+  section { padding: 6rem 2.5rem; max-width: 960px; margin: 0 auto; }
+
+  /* ── Hero ── */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 5rem; max-width: 960px; margin: 0 auto; }
+  .hero-tag { display: inline-block; font-size: 0.72rem; background: rgba(244,114,182,0.12); border: 1px solid rgba(244,114,182,0.35); color: var(--pink); padding: 0.35rem 1rem; border-radius: 999px; margin-bottom: 1.6rem; }
+  .hero-name { font-family: var(--font-head); font-size: clamp(3rem, 8vw, 5.2rem); font-weight: 800; line-height: 1.05; margin-bottom: 0.6rem; }
+  .accent-1 { color: var(--yellow); } .accent-2 { color: var(--cyan); }
+  .hero-sub { font-size: 0.9rem; color: var(--muted); max-width: 600px; line-height: 1.85; margin-bottom: 2.5rem; }
+  .hero-sub span { color: var(--text); }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.7rem 1.6rem; border-radius: 8px; text-decoration: none; font-size: 0.81rem; font-family: var(--font-mono); font-weight: 500; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--pink); color: #fff; }
+  .btn-primary:hover { background: #e879a8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,114,182,0.3); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-dots { margin-top: 4rem; display: flex; gap: 0.5rem; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  /* ── Blobs ── */
+  .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.09; pointer-events: none; z-index: 0; }
+  .blob-1 { width: 420px; height: 420px; background: var(--pink); top: -100px; right: -100px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--cyan); bottom: 15%; left: -100px; }
+  .blob-3 { width: 300px; height: 300px; background: var(--purple); top: 55%; right: -70px; }
+
+  /* ── Section headers ── */
+  .section-label { font-size: 0.69rem; color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 2.8rem; }
+  .section-title .dot-accent { color: var(--pink); }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; font-size: 0.84rem; margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; text-align: center; }
+  .stat-num { font-family: var(--font-head); font-size: 1.85rem; font-weight: 800; }
+  .stat-label { font-size: 0.66rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.4; }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 1.1rem; }
+  .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.3rem; }
+  .skill-cat-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+  .skill-cat-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+  .skill-cat-name { font-family: var(--font-head); font-weight: 700; font-size: 0.83rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-size: 0.64rem; padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid; font-family: var(--font-mono); }
+
+  /* ── Internship Timeline ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 2.2rem; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .tl-dot { position: absolute; left: -2.4rem; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--bg); }
+  .tl-date { font-size: 0.68rem; color: var(--muted); margin-bottom: 0.35rem; }
+  .tl-role { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.1rem; }
+  .tl-company { font-size: 0.8rem; margin-bottom: 0.65rem; }
+  .tl-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+  .tl-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .badge { font-size: 0.63rem; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── Projects ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { transform: translateY(-3px); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+  .project-tag { display: inline-block; font-size: 0.63rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .project-title { font-family: var(--font-head); font-size: 1.12rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .project-period { font-size: 0.67rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .project-desc-list { margin: 0 0 1.1rem 0; padding-left: 1.1rem; }
+  .project-desc-list li { font-size: 0.8rem; color: var(--muted); line-height: 1.8; margin-bottom: 0.45rem; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-item { font-size: 0.65rem; color: var(--muted); background: var(--surface); border-radius: 4px; padding: 0.18rem 0.48rem; }
+
+  /* ── Soft Skills ── */
+  .soft-skills-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .soft-pill { font-size: 0.8rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+
+  /* ── Education ── */
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; display: flex; align-items: flex-start; gap: 1.3rem; }
+  .edu-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .edu-degree { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.82rem; color: var(--cyan); margin-bottom: 0.3rem; }
+  .edu-meta { font-size: 0.72rem; color: var(--muted); }
+  .edu-score { display: inline-block; margin-top: 0.6rem; font-size: 0.72rem; padding: 0.22rem 0.7rem; border-radius: 999px; background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+
+  /* ── Certifications ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; display: flex; gap: 0.9rem; align-items: flex-start; }
+  .cert-icon { font-size: 1.35rem; flex-shrink: 0; }
+  .cert-title { font-size: 0.81rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; line-height: 1.45; }
+  .cert-meta { font-size: 0.69rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── Contact ── */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-intro p { color: var(--muted); font-size: 0.84rem; line-height: 1.85; margin-bottom: 1rem; }
+  .social-links { display: flex; flex-direction: column; gap: 0.65rem; }
+  .social-link { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); text-decoration: none; font-size: 0.78rem; padding: 0.62rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); transition: all 0.2s; }
+  .social-link:hover { border-color: var(--pink); color: var(--pink); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-label { font-size: 0.69rem; color: var(--muted); }
+  .form-input, .form-textarea { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.68rem 0.9rem; color: var(--text); font-family: var(--font-mono); font-size: 0.79rem; outline: none; transition: border-color 0.2s; resize: none; }
+  .form-input:focus, .form-textarea:focus { border-color: var(--pink); }
+  .form-textarea { height: 100px; }
+
+  /* ── Footer ── */
+  footer { text-align: center; padding: 2.5rem; font-size: 0.71rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 2rem; }
+  footer span { color: var(--pink); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; animation: fadeUp 0.65s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.22s; } .delay-3 { animation-delay: 0.34s; } .delay-4 { animation-delay: 0.46s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .nav-links { gap: 0.75rem; }
+    nav { padding: 0.9rem 1.2rem; }
+    section { padding: 5rem 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">&lt;Shipra /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#internships">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#certifications">certs</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag fade-in">✦ Data Analyst · B.Tech CSE (Data Science) · Gorakhpur, India</div>
+  <h1 class="hero-name fade-in delay-1">
+    Hi, I'm<br>
+    <span class="accent-1">Shipra</span> <span class="accent-2">Sahani.</span>
+  </h1>
+  <p class="hero-sub fade-in delay-2">
+    A motivated <span>Data Analyst</span> skilled in <span>Python, SQL, Power BI & Excel</span> — turning raw data into clear, actionable insights through analysis, visualization, and storytelling.
+  </p>
+  <div class="hero-btns fade-in delay-3">
+    <a href="#projects" class="btn btn-primary">View my work →</a>
+    <a href="#contact" class="btn btn-outline">Let's connect</a>
+  </div>
+  <div class="hero-dots fade-in delay-4">
+    <div class="dot" style="background:var(--pink)"></div>
+    <div class="dot" style="background:var(--yellow)"></div>
+    <div class="dot" style="background:var(--cyan)"></div>
+    <div class="dot" style="background:var(--purple)"></div>
+    <div class="dot" style="background:var(--green)"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// about me</div>
+  <h2 class="section-title">Turning data into<br>decisions<span class="dot-accent">.</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>motivated and detail-oriented B.Tech student</strong> specializing in Computer Science & Engineering (Data Science) at Buddha Institute of Technology, Gorakhpur — graduating in 2027.</p>
+      <p>I'm skilled in <strong>Python, SQL, Excel, and Power BI</strong>, with hands-on internship experience at <strong>Unified Mentor, Thiranex, and EduSkills (AICTE)</strong>. I love transforming raw datasets into clear business insights.</p>
+      <p>I enjoy every step of the analytics workflow — from <strong>data cleaning and EDA</strong> to building dashboards and <strong>telling stories with numbers</strong> that drive smarter decisions.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--pink)">3</div>
+        <div class="stat-label">Internships Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--cyan)">2+</div>
+        <div class="stat-label">Projects Shipped</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--yellow)">3</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--green)">2027</div>
+        <div class="stat-label">Expected Graduation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// skills</div>
+  <h2 class="section-title">My analytics toolkit<span class="dot-accent">.</span></h2>
+  <div class="skills-grid">
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:rgba(244,114,182,0.15)">🐍</div>
+        <div class="skill-cat-name">Programming & Analysis</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">Python</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">Pandas</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">NumPy</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">Matplotlib</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">Seaborn</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">Scikit-learn</span>
+        <span class="skill-tag" style="color:var(--pink);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.08)">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:rgba(34,211,238,0.15)">📊</div>
+        <div class="skill-cat-name">Visualization & BI</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.08)">Power BI</span>
+        <span class="skill-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.08)">Excel (Pivot Tables)</span>
+        <span class="skill-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.08)">VLOOKUP</span>
+        <span class="skill-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.08)">Charts</span>
+        <span class="skill-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.08)">Google Sheets</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:rgba(167,139,250,0.15)">🗄️</div>
+        <div class="skill-cat-name">Databases & Web</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="color:var(--purple);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08)">MySQL</span>
+        <span class="skill-tag" style="color:var(--purple);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08)">HTML</span>
+        <span class="skill-tag" style="color:var(--purple);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08)">CSS</span>
+        <span class="skill-tag" style="color:var(--purple);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.08)">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:rgba(74,222,128,0.15)">🤖</div>
+        <div class="skill-cat-name">ML / NLP</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">Regression</span>
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">Classification</span>
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">NLP</span>
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">TF-IDF</span>
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">Feature Engineering</span>
+        <span class="skill-tag" style="color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.08)">EDA</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:rgba(251,146,60,0.15)">💡</div>
+        <div class="skill-cat-name">Soft Skills</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08)">Communication</span>
+        <span class="skill-tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08)">Team Collaboration</span>
+        <span class="skill-tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08)">Problem Solving</span>
+        <span class="skill-tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08)">Time Management</span>
+        <span class="skill-tag" style="color:var(--orange);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08)">Quick Learning</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERNSHIP EXPERIENCE -->
+<section id="internships">
+  <div class="section-label">// internship experience</div>
+  <h2 class="section-title">Where I've worked<span class="dot-accent">.</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="tl-dot" style="background:var(--pink)"></div>
+      <div class="tl-date">📅 July 2026 – October 2026</div>
+      <div class="tl-role">Data Analyst Intern</div>
+      <div class="tl-company" style="color:var(--pink)">Unified Mentor Pvt. Ltd.</div>
+      <p class="tl-desc">Analyzed datasets using Python, SQL, Excel, and Power BI to generate insights and build interactive dashboards supporting data-driven decision-making across the organization.</p>
+      <div class="tl-badges">
+        <span class="badge">Python</span><span class="badge">SQL</span><span class="badge">Excel</span><span class="badge">Power BI</span><span class="badge">Dashboards</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot" style="background:var(--cyan)"></div>
+      <div class="tl-date">📅 May 2026 – June 2026</div>
+      <div class="tl-role">Data Analyst Intern</div>
+      <div class="tl-company" style="color:var(--cyan)">Thiranex</div>
+      <p class="tl-desc">Performed data cleaning, exploratory data analysis (EDA), and visualization using Python, SQL, Excel, and Power BI to identify trends and support business analysis.</p>
+      <div class="tl-badges">
+        <span class="badge">Python</span><span class="badge">EDA</span><span class="badge">SQL</span><span class="badge">Power BI</span><span class="badge">Data Cleaning</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-dot" style="background:var(--purple)"></div>
+      <div class="tl-date">📅 April 2026 – June 2026</div>
+      <div class="tl-role">Java Full Stack Developer Intern</div>
+      <div class="tl-company" style="color:var(--purple)">EduSkills (AICTE)</div>
+      <p class="tl-desc">Developed responsive web applications using Java, Spring Boot, HTML, CSS, JavaScript, MySQL, and REST APIs while following full-stack development best practices.</p>
+      <div class="tl-badges">
+        <span class="badge">Java</span><span class="badge">Spring Boot</span><span class="badge">MySQL</span><span class="badge">REST API</span><span class="badge">JavaScript</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// projects</div>
+  <h2 class="section-title">Things I've built<span class="dot-accent">.</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card" style="border-color:rgba(167,139,250,0.25)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:16px 16px 0 0"></div>
+      <div class="project-header">
+        <span class="project-tag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.25)">AI · NLP · Mini Project</span>
+      </div>
+      <div class="project-title">AI Resume & Job Description Matcher</div>
+      <div class="project-period">📅 September 2025 – December 2025</div>
+      <ul class="project-desc-list">
+        <li>Developed an AI-powered system using NLP to compare candidate resumes with job descriptions and compute match scores.</li>
+        <li>Analyzed skills, experience, qualifications, and keywords to determine candidate-role compatibility and generate improvement suggestions.</li>
+        <li>Helped recruiters shortlist suitable candidates faster and enabled job seekers to optimize their resumes for specific roles.</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-item">Python</span>
+        <span class="stack-item">NLP (NLTK / spaCy)</span>
+        <span class="stack-item">Scikit-learn</span>
+        <span class="stack-item">Pandas</span>
+        <span class="stack-item">TF-IDF</span>
+        <span class="stack-item">Cosine Similarity</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="border-color:rgba(34,211,238,0.25)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:16px 16px 0 0"></div>
+      <div class="project-header">
+        <span class="project-tag" style="background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.25)">Web App · Mini Project</span>
+      </div>
+      <div class="project-title">Tour & Travel Website</div>
+      <div class="project-period">📅 September 2024 – December 2024</div>
+      <ul class="project-desc-list">
+        <li>Built a full-featured web-based travel platform allowing users to explore destinations, tour packages, hotels, and transportation options online.</li>
+        <li>Designed an intuitive UI enabling travelers to browse travel guides and plan trips seamlessly through a digital interface.</li>
+        <li>Integrated structured data models to manage destination info, bookings, and package listings efficiently.</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-item">HTML</span>
+        <span class="stack-item">CSS</span>
+        <span class="stack-item">JavaScript</span>
+        <span class="stack-item">Python</span>
+        <span class="stack-item">SQL</span>
+        <span class="stack-item">MySQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// education</div>
+  <h2 class="section-title">Academic journey<span class="dot-accent">.</span></h2>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">B.Tech – Computer Science & Engineering (Data Science)</div>
+      <div class="edu-school">Buddha Institute of Technology, GIDA, Gorakhpur</div>
+      <div class="edu-meta">2023 – 2027 &nbsp;·&nbsp; Currently in 5th Semester</div>
+      <span class="edu-score">✓ SGPA 7.3 / 9 · 5th Semester</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">// awards & certifications</div>
+  <h2 class="section-title">Recognition<span class="dot-accent">.</span></h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div>
+        <div class="cert-title">Tech Yuva 2024</div>
+        <div class="cert-meta">Certificate of Participation<br>October 17, 2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔬</div>
+      <div>
+        <div class="cert-title">5th National Conference on Recent Trends in Science, Engineering & Technology</div>
+        <div class="cert-meta">Certificate of Participation<br>April 3–4, 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🧠</div>
+      <div>
+        <div class="cert-title">National Conference on Intelligent System, ML & Data Science (ISMLDS-2026)</div>
+        <div class="cert-meta">Certificate of Participation<br>March 30 – April 1, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// contact</div>
+  <h2 class="section-title">Let's connect<span class="dot-accent">.</span></h2>
+  <div class="contact-wrap">
+    <div class="contact-intro">
+      <p>I'm actively seeking <strong style="color:var(--text)">Data Analyst roles and internships</strong> where I can apply my analytical skills to solve real-world business problems.</p>
+      <p>Based in <strong style="color:var(--text)">Gorakhpur, Uttar Pradesh, India 🇮🇳</strong><br>Open to remote opportunities worldwide.</p>
+      <div class="social-links" style="margin-top:1.5rem">
+        <a href="https://github.com/shiprasahani89-max" class="social-link" target="_blank">🐙&nbsp; github.com/shiprasahani89-max</a>
+        <a href="https://www.linkedin.com/in/shipra-sahani-a11261351" class="social-link" target="_blank">🔗&nbsp; linkedin.com/in/shipra-sahani</a>
+        <a href="mailto:shiprasahani89@gmail.com" class="social-link">✉️&nbsp; shiprasahani89@gmail.com</a>
+        <a href="tel:+919956944745" class="social-link">📱&nbsp; +91 9956944745</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Hi Shipra, I'd love to connect about..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="align-self:flex-start">Send message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Crafted with <span>♥</span> by Shipra Sahani &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Gorakhpur, India
+</footer>
+
+</body>
+</html>
